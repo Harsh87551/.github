@@ -1,0 +1,34 @@
+name: Keep GitHub Streak Alive
+
+on:
+  schedule:
+    - cron: '59 11 * * *'  # Runs daily at 11:59 AM UTC
+  workflow_dispatch:  # Lets you trigger it manually if needed
+
+# ⚠️ REQUIRED: Grants the action permission to push back to the repo
+permissions:
+  contents: write 
+
+jobs:
+  streak-keeper:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Make a dummy commit
+        run: |
+          echo "✅ Streak updated on $(date)" >> streak-log.txt
+          
+          # Replace with your exact GitHub username
+          git config user.name "Harsh87551"
+          
+          # ⚠️ CRITICAL: Replace with the exact email associated with your GitHub account
+          git config user.email "hr555724@gmail.com"  
+          
+          git add streak-log.txt
+          git commit -m "🤖 Keep streak alive on $(date '+%Y-%m-%d')"
+          
+          # Push the changes
+          git push
